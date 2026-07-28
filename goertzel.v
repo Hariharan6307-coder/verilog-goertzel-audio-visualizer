@@ -1,13 +1,13 @@
 module goertzel #(
-  parameter signed [15:0] COEFF = 16'sd0,
-  parameter N = 100
-)(
-  input clk;
-  input rst;
-  input sample_valid;
-  input signed [15:0] sample_in;
-  output reg signed [31:0] power,
-  output reg power_valid
+    parameter signed [15:0] COEFF = 16'sd0,
+    parameter integer N = 100
+) (
+    input clk,
+    input rst,
+    input sample_valid,
+    input signed [15:0] sample_in,
+    output reg signed [31:0] power,
+    output reg power_valid
 );
 
   reg signed [15:0] s1, s2;
@@ -22,8 +22,7 @@ module goertzel #(
       s1 <= 0;
       s2 <= 0;
       count <= 0;
-    end 
-    else if (sample_valid) begin
+    end else if (sample_valid) begin
       if (count == N) begin
         power <= (s1 * s2) + (s2 * s2) - ((COEFF * s1 * s2) >>> 15);
         power_valid <= 1;
