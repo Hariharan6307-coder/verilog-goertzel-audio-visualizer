@@ -1,6 +1,6 @@
 module goertzel #(
   parameter signed [15:0] COEFF = 16'sd0,
-  paramter N = 100
+  parameter N = 100
 )(
   input clk;
   input rst;
@@ -38,5 +38,5 @@ module goertzel #(
     end
   end
 
-end_module
+endmodule
 
