@@ -11,7 +11,7 @@ module goertzel #(
 );
 
   reg signed [31:0] s1, s2;
-  reg [7:0] count;
+  reg [9:0] count;
 
   wire signed [63:0] mult_result = (COEFF * s1) >>> 14;
 
