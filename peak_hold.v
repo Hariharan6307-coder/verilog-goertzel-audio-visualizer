@@ -8,12 +8,14 @@ module peak_hold #(
     output reg [63:0] peak
 );
 
+  wire [63:0] abs_power = power_in[63] ? (~power_in + 1) : power_in;
+
   always @(posedge clk) begin
     if (rst) begin
       peak <= 0;
     end else if (update) begin
-      if (power_in > peak) begin
-        peak <= power_in;
+      if (abs_power > peak) begin
+        peak <= abs_power;
       end else if (peak > DECAY) begin
         peak <= peak - DECAY;
       end else begin
