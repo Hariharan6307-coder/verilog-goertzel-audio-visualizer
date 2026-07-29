@@ -30,46 +30,43 @@ module spectrum_tb;
   always #10 clk = ~clk;
 
   integer i, t;
-  real angle;
-
-  real freq;
+  real angle1, angle2, angle3;
+  real wave1, wave2, wave3;
 
   initial begin
     $dumpfile("spectrum_tb.vcd");
     $dumpvars(0, spectrum_tb);
 
-    for (t = 0; t < 8; t = t + 1) begin
-      rst = 1;
-      #40 rst = 0;
+    rst = 1;
+    #40 rst = 0;
 
-      case (t)
-        0: freq = 100.0;
-        1: freq = 200.0;
-        2: freq = 400.0;
-        3: freq = 800.0;
-        4: freq = 1600.0;
-        5: freq = 3200.0;
-        6: freq = 6400.0;
-        7: freq = 12800.0;
-        default: freq = 0.0;
-      endcase
+    for (i = 0; i < 5 * 481; i = i + 1) begin
+      angle1 = 2.0 * 3.14159265 * 200.0 * i / 48000.0;
+      wave1 = $sin(angle1) * 8000.0;
 
-      for (i = 0; i < 481; i = i + 1) begin
-        angle = 2.0 * 3.14159265 * freq * i / 48000.0;
-        sample_in = $rtoi($sin(angle) * 16000.0);
-        sample_valid = 1;
-        #20;
-        sample_valid = 0;
-        #20;
-      end
-      #40;
-      $display("--- Test Tone = %0.0f Hz ---", freq);
-      $display("  band0(100Hz)=%0d  band1(200Hz)=%0d  band2(400Hz)=%0d  band3(800Hz)=%0d", power0,
-               power1, power2, power3);
-      $display("  band4(1600Hz)=%0d  band5(3200Hz)=%0d  band6(6400Hz)=%0d  band7(12800Hz)=%0d",
-               power4, power5, power6, power7);
+      angle2 = 2.0 * 3.14159265 * 1600.0 * i / 48000.0;
+      wave2 = $sin(angle2) * 10000.0;
+
+      angle3 = 2.0 * 3.14159265 * 6400.0 * i / 48000.0;
+      wave3 = $sin(angle3) * 4000.0;
+
+      sample_in = $rtoi(wave1 + wave2 + wave3);
+
+      sample_valid = 1;
+      #20;
+      sample_valid = 0;
+      #20;
     end
+    #40;
     $finish;
+  end
+
+  always @(posedge power_valid) begin
+    $display("band0(100)=%0d band1(200)=%0d band2(400)=%0d band3(800)=%0d", power0, power1, power2,
+             power3);
+    $display("band4(1600)=%0d band5(3200)=%0d band6(6400)=%0d band7(12800)=%0d", power4, power5,
+             power6, power7);
+    $display("---");
   end
 
 endmodule
