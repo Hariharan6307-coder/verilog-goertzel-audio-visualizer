@@ -1,6 +1,4 @@
-module bar_scaler #(
-    parameter MAX_BAR = 63
-) (
+module bar_scaler (
     input clk,
     input rst,
     input update,

@@ -107,72 +107,56 @@ module visualiser_core (
   );
 
 
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs0 (
+  bar_scaler bs0 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
       .peak_in(peak0),
       .bar_out(bar0)
   );
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs1 (
+  bar_scaler bs1 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
       .peak_in(peak1),
       .bar_out(bar1)
   );
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs2 (
+  bar_scaler bs2 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
       .peak_in(peak2),
       .bar_out(bar2)
   );
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs3 (
+  bar_scaler bs3 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
       .peak_in(peak3),
       .bar_out(bar3)
   );
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs4 (
+  bar_scaler bs4 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
       .peak_in(peak4),
       .bar_out(bar4)
   );
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs5 (
+  bar_scaler bs5 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
       .peak_in(peak5),
       .bar_out(bar5)
   );
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs6 (
+  bar_scaler bs6 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
       .peak_in(peak6),
       .bar_out(bar6)
   );
-  bar_scaler #(
-      .MAX_BAR(63)
-  ) bs7 (
+  bar_scaler bs7 (
       .clk(clk),
       .rst(rst),
       .update(power_valid),
