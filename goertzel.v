@@ -24,7 +24,7 @@ module goertzel #(
       count <= 0;
     end else if (sample_valid) begin
       if (count == N) begin
-        power <= (s1 * s2) + (s2 * s2) - ((COEFF * s1 * s2) >>> 14);
+        power <= (s1 * s1) + (s2 * s2) - ((COEFF * s1 * s2) >>> 14);
         power_valid <= 1;
         s1 <= 0;
         s2 <= 0;
